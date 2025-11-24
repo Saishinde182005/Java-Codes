@@ -1,0 +1,302 @@
+import java.util.*;
+class Node{
+	int data;
+	Node next = null;
+	Node(int data){
+		this.data = data;
+	}
+}
+
+class LinkedListMethod {
+	Node head = null;
+
+	void printLinkedList(){
+		if(head==null){
+			System.out.println("Linked List is Empty");
+		}else{
+			Node temp = head;
+			while(temp.next != null){
+				System.out.print(temp.data+"->");
+				temp=temp.next;
+			}
+			System.out.println(temp.data);
+		}
+	}
+
+
+	void addFirst(int data){
+		Node newNode = new Node(data);
+		if(head==null){
+			head = newNode;
+		}else{
+			Node temp = head;
+			newNode.next = head;
+			head = newNode;
+		}
+	}
+
+	void addLast(int data){
+		Node newNode = new Node(data);
+		if(head==null){
+			head = newNode;
+		}else{
+			Node temp = head;
+			while(temp.next != null){
+				temp = temp.next;
+			}
+			temp.next = newNode;
+		}
+        }
+
+	int countNode(){
+		int count = 0;
+		if(head==null){
+			return 0;
+		}
+
+		Node temp = head;
+		while(temp != null){
+			temp = temp.next;
+			count++;
+		}
+		return count;
+	}
+
+	void addAtPosition(int Pos, int data){
+		if(Pos <= 0 || Pos > countNode()+1){
+			System.out.println("Invalid Position");
+			return;
+		}
+
+		if(Pos == 1){
+			addFirst(data);
+		}else if(Pos == countNode()+1){
+			addLast(data);
+		}else{
+			Node temp = head;
+		/*	int i=2;
+			while(i < Pos){
+				temp = temp.next;
+				i++;
+			}
+		*/
+
+			// Or
+			for(int i=1; i<Pos-1; i++){
+				temp=temp.next;
+			}
+
+			Node newNode = new Node(data);
+			newNode.next = temp.next;
+			temp.next = newNode;
+		}
+	}
+
+	void deleteFirst(){
+		if(head == null){
+			System.out.println("Empty Linked List");
+		}else{
+			head = head.next;
+		}
+
+	}
+
+	void deleteLast(){
+		Node temp = head;
+		if(head == null){
+			System.out.println("Empty Linked List");
+		}else if(temp.next == null){
+			head = null;
+		}else{
+			int i = 2;
+			while(i < countNode()){
+				temp = temp.next;
+				i++;
+			}
+			temp.next=null;
+		}
+	}
+
+	void deleteAtPosition(int Pos){
+		if(Pos <= 0 || Pos > countNode()){
+			System.out.println("Invalid Position");
+			return;
+		}
+
+		if(Pos == 1){
+			deleteFirst();
+		}else if(Pos == countNode()){
+			deleteLast();
+		}else{
+			Node temp = head;
+			int i=2;
+			while(i < Pos){
+				temp = temp.next;
+				i++;
+			}
+			temp.next=temp.next.next;
+		}
+	}
+
+	//Middle using while
+	void middleEle(){
+		if(head==null){
+			System.out.println("Empty Link List");
+		}else if(countNode()==1){
+			System.out.println("Cannot find Middle of one element");
+		}else{
+			Node temp = head;
+			int len = countNode();
+			int count = 0;
+			while(count < len/2){
+				temp=temp.next;
+				count++;
+			}
+			System.out.println("Middle Element is "+temp.data);
+	
+		}
+	}
+
+	//Middle using 2 pointer(fast and slow pointer);
+	void middleEle2ptr(){
+		if(head==null){
+			System.out.println("Empty Link List");
+		}else if(countNode()==1){
+			System.out.println("Cannot find Middle of one element");
+		}else{
+			Node slow = head;
+			Node fast = head.next;
+
+			while(fast != null){
+				fast = fast.next;
+				if(fast != null){
+					fast = fast.next;
+				}
+				slow = slow.next;
+			}
+			
+			System.out.println("Middle Element is "+slow.data);
+	
+		}
+	}
+
+
+}
+
+class SinglyLinkedList {
+
+	public static void main(String[] args){
+
+		LinkedListMethod ll = new LinkedListMethod();
+
+/*		ll.printLinkedList();
+		
+		ll.addFirst(20);
+		ll.addFirst(10);
+		
+		ll.addLast(30);
+		
+		ll.printLinkedList();
+		
+		ll.addAtPosition(2,15);
+		ll.addAtPosition(1,5);
+		ll.addAtPosition(6,50);
+		ll.printLinkedList();
+
+		ll.addAtPosition(8,20);
+		ll.addAtPosition(-5,56);
+
+		ll.deleteFirst();
+		ll.printLinkedList();
+
+		ll.deleteLast();
+		ll.printLinkedList();
+
+		ll.deleteAtPosition(2);
+		ll.printLinkedList();
+		ll.deleteAtPosition(3);
+		ll.printLinkedList();
+
+		ll.addLast(30);
+		ll.addLast(40);
+		ll.printLinkedList();
+
+		ll.middleEle();
+		ll.middleEle2ptr();
+*/
+
+		Scanner sc = new Scanner(System.in);
+
+		System.out.println("1. PrintLinkedList");
+		System.out.println("2. AddFirst");
+		System.out.println("3. AddLast");
+		System.out.println("4. AddAtPosition");
+		System.out.println("5. DeleteFirst");
+		System.out.println("6. DeleteLast");
+		System.out.println("7. DeleteAtPosition");
+		System.out.println("8. CountNode");
+		System.out.println("9. MiddleElement");
+
+		char ch;
+
+		do{
+			System.out.println("Enter Your Choice");
+			int choice = sc.nextInt();
+
+			switch(choice){
+
+				case 1 :
+					ll.printLinkedList();
+					break;
+
+				case 2 :
+					System.out.println("Enter data");
+					ll.addFirst(sc.nextInt());
+					break;
+
+				case 3:
+					System.out.println("Enter data");
+					ll.addLast(sc.nextInt());
+					break;
+				
+				case 4:
+					System.out.println("Enter data");
+					int data = sc.nextInt();
+					System.out.println("Enter Position");
+					int Pos = sc.nextInt();
+					ll.addAtPosition(Pos,data);
+					break;
+
+				case 5:
+					ll.deleteFirst();
+					break;
+				
+				case 6:
+					ll.deleteLast();
+					break;
+				
+				case 7:
+					System.out.println("Enter Position");
+					int Pos1 = sc.nextInt();
+					ll.deleteAtPosition(Pos1);
+					break;
+				
+				case 8:
+					ll.countNode();
+					break;
+
+				case 9:
+					ll.middleEle();
+					break;
+
+				default:
+					System.out.println("Enter valid index");
+			}
+
+			System.out.println("Do you Want to Continue");
+			ch = sc.next().charAt(0);
+		}while(ch == 'y' || ch == 'Y');
+
+	}
+}
+
